@@ -1,0 +1,19 @@
+# Ant / NetBeans build output
+build/
+dist/
+nbproject/private/
+nbproject/genfiles.properties.bak
+
+# Compiled classes
+*.class
+out/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

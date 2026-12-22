@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1" # weekly
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compile with javac
+        run: |
+          mkdir -p /tmp/out
+          javac -Xlint:all -encoding UTF-8 -d /tmp/out $(find src -name '*.java')
+
+      - name: Build the jar with Ant (NetBeans build.xml)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ant
+          ant -noinput clean jar
+
+      - name: Upload the jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: SalesInvoice1-jar
+          path: dist/SalesInvoice1.jar
+          retention-days: 14
