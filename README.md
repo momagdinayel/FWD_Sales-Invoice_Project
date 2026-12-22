@@ -5,7 +5,7 @@
 ![Swing](https://img.shields.io/badge/UI-Swing-orange)
 ![Ant](https://img.shields.io/badge/Build-Ant%20%2F%20NetBeans-A81C7D?logo=apache&logoColor=white)
 
-A desktop **Java Swing** application for managing sales invoices, built as a project for the Udacity *Front-End Web Development* (FWD) program. It shows a table of invoices and, for the selected invoice, its line items. Invoices and items can be added and deleted, and everything is loaded from and saved to CSV files.
+A desktop **Java Swing** application for managing sales invoices, built as a project for the Udacity FWD (Egypt FUTURE WORK IS DIGITAL) program. It shows a table of invoices and, for the selected invoice, its line items. Invoices and items can be added and deleted, and everything is loaded from and saved to CSV files.
 
 ## What it does
 
